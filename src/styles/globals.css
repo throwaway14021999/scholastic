@@ -1,0 +1,253 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Brand palette — warm scholarly */
+    --cream: 39 38% 96%;        /* #FAF7F2 paper */
+    --paper: 38 33% 94%;        /* slightly warmer */
+    --ink: 222 32% 14%;         /* near-navy black */
+    --teal: 178 60% 30%;        /* primary accent */
+    --teal-deep: 180 70% 18%;
+    --amber: 32 84% 46%;        /* secondary signal */
+    --amber-deep: 28 80% 32%;   /* AA foreground on amber/10 */
+    --rose: 350 70% 50%;
+    --rose-deep: 350 75% 38%;   /* AA foreground on rose/10 */
+    --sage: 145 22% 50%;
+    --sage-deep: 150 35% 28%;   /* AA foreground on sage/10 */
+
+    /* Semantic shadcn tokens */
+    --background: var(--cream);
+    --foreground: var(--ink);
+
+    --card: 0 0% 100%;
+    --card-foreground: var(--ink);
+
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--ink);
+
+    --primary: var(--ink);
+    --primary-foreground: 39 38% 97%;
+
+    --secondary: 38 25% 90%;
+    --secondary-foreground: var(--ink);
+
+    --muted: 38 18% 92%;
+    --muted-foreground: 222 14% 42%;
+
+    --accent: 178 50% 94%;
+    --accent-foreground: var(--teal-deep);
+
+    --destructive: 0 70% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 36 18% 86%;
+    --input: 36 18% 86%;
+    --ring: 178 60% 30%;
+
+    --radius: 0.75rem;
+
+    /* Z-index scale — keep popups, sheets, toasts on a single ladder. */
+    --z-base: 0;
+    --z-dropdown: 10;
+    --z-sticky: 20;
+    --z-overlay: 40;
+    --z-modal: 100;
+    --z-toast: 1000;
+
+    /* Easing tokens — UX Pro Max §7. Enter ease-out, exit ease-in,
+       spring-like cubic-bezier for fluid moments. */
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-soft: cubic-bezier(0.4, 0, 1, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .dark {
+    --cream: 220 18% 9%;
+    --paper: 220 18% 11%;
+    --ink: 39 30% 94%;
+    --teal: 178 55% 60%;
+    --teal-deep: 178 50% 78%;
+    --amber: 32 85% 65%;
+    --amber-deep: 32 90% 78%;
+    --rose: 350 75% 65%;
+    --rose-deep: 350 85% 78%;
+    --sage: 150 30% 60%;
+    --sage-deep: 150 35% 78%;
+
+    --background: var(--cream);
+    --foreground: var(--ink);
+
+    --card: 220 16% 13%;
+    --card-foreground: var(--ink);
+
+    --popover: 220 16% 13%;
+    --popover-foreground: var(--ink);
+
+    --primary: var(--ink);
+    --primary-foreground: 220 18% 11%;
+
+    --secondary: 220 12% 18%;
+    --secondary-foreground: var(--ink);
+
+    --muted: 220 12% 17%;
+    --muted-foreground: 220 10% 65%;
+
+    --accent: 178 30% 22%;
+    --accent-foreground: var(--teal-deep);
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 10% 20%;
+    --input: 220 10% 22%;
+    --ring: 178 55% 60%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    @apply h-full;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased font-sans;
+    font-feature-settings: "ss01", "cv01", "cv02";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    /* Body line-height bumps from default 1.5 → 1.55 for long-form reading
+       comfort (UX Pro Max §6 line-height 1.5-1.75). */
+    line-height: 1.55;
+  }
+
+  /* Drop iOS 300ms tap delay on all interactive elements (UX Pro Max §2 tap-delay). */
+  button,
+  a,
+  [role="button"],
+  [role="menuitem"],
+  [role="option"],
+  [role="tab"],
+  input[type="button"],
+  input[type="submit"],
+  input[type="checkbox"],
+  input[type="radio"],
+  label,
+  summary {
+    touch-action: manipulation;
+  }
+
+  /* Prose blocks get a slightly looser line-height by default. */
+  p,
+  li,
+  dd,
+  dt,
+  blockquote {
+    line-height: 1.6;
+  }
+
+  /* Scholarly headings — Fraunces with optical sizing */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+    font-optical-sizing: auto;
+  }
+
+  /* Number tabular alignment in tables */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Keep a visible focus indicator. Individual components add rings; we use a
+     dotted outline as a robust fallback. Never strip without replacing. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  /* Components that supply their own ring opt out of the global outline. */
+  [data-focus-ring] :focus-visible,
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  [role="button"]:focus-visible,
+  [role="menuitem"]:focus-visible,
+  [role="option"]:focus-visible,
+  [role="tab"]:focus-visible {
+    outline: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .surface {
+    @apply bg-card text-card-foreground rounded-lg border border-border shadow-card;
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(
+      hsl(var(--ink) / 0.09) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+    background-position: 0 0;
+  }
+
+  .paper-grain {
+    position: relative;
+  }
+  .paper-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.7;
+    mix-blend-mode: multiply;
+  }
+
+  /* Subtle gradient wash for hero/decorative cards */
+  .wash-teal {
+    background:
+      radial-gradient(80% 60% at 10% 0%, hsl(var(--teal) / 0.10), transparent 60%),
+      radial-gradient(60% 80% at 100% 100%, hsl(var(--amber) / 0.10), transparent 55%),
+      hsl(var(--card));
+  }
+
+  /* Decorative serif numeral used in section headers */
+  .ornament {
+    @apply font-display italic text-muted-foreground;
+    font-feature-settings: "ss01", "lnum";
+  }
+
+  /* Pretty scrollbar (webkit only — degrades gracefully) */
+  .scrollarea-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollarea-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--ink) / 0.15);
+    border-radius: 999px;
+  }
+  .scrollarea-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
